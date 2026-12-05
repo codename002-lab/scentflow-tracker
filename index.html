@@ -1,4 +1,83 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ScentFlow 25% — Perfume Reseller Manager</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fdf8f3',
+              100: '#faeee1',
+              200: '#f4d9be',
+              300: '#ecbd91',
+              400: '#e2985d',
+              500: '#d97c38',
+              600: '#ca6329',
+              700: '#a84c23',
+              800: '#873d23',
+              900: '#6e3420',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pb-safe {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 768px) {
+      .pb-safe {
+        padding-bottom: 2.5rem;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 min-h-screen antialiased selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="no-print fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
   <!-- Custom Modal / Dialog Overlay (Replaces alert() and confirm()) -->
   <div id="modal-overlay" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
     <div id="modal-box" class="bg-white dark:bg-stone-900 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 dark:border-stone-800 max-h-[90vh] overflow-y-auto p-5 sm:p-6 transform transition-transform">
@@ -64,7 +143,6 @@
       <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-amber-700 flex items-center justify-center text-white shadow-md shadow-brand-500/20 shrink-0">
-            <!-- Perfume Bottle SVG Icon -->
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v3h4V3M8 6h8a2 2 0 012 2v11a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2zm1 5h6"/>
             </svg>
@@ -103,99 +181,331 @@
 
       <!-- Desktop Top Tabs -->
       <nav class="hidden md:block border-t border-stone-100 dark:border-stone-800/80 bg-stone-50/70 dark:bg-stone-900/50">
-<!-- ... existing code ... -->
-        <button data-tab="reports" onclick="switchTab('reports')" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-          Reports & Backup
+        <div class="max-w-5xl mx-auto px-4 flex gap-2 py-2">
+          <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            Profit & Overview
+          </button>
+          <button data-tab="inventory" onclick="switchTab('inventory')" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 relative">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            Perfume Stock
+            <span id="badge-low-stock-desktop" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-500 text-white">0</span>
+          </button>
+          <button data-tab="sales" onclick="switchTab('sales')" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 relative">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Sales & COD
+            <span id="badge-unpaid-desktop" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-red-500 text-white">0</span>
+          </button>
+          <button data-tab="expenses" onclick="switchTab('expenses')" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            Expenses
+          </button>
+          <button data-tab="reports" onclick="switchTab('reports')" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Reports & Backup
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 pt-5 pb-safe">
+
+      <!-- Empty Database Starter Banner (Shown when cloud DB has 0 perfumes yet) -->
+      <div id="starter-db-banner" class="no-print hidden mb-4 p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-2.5">
+          <span class="text-brand-600 dark:text-brand-400 mt-0.5 sm:mt-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </span>
+          <p class="text-xs sm:text-sm text-brand-950 dark:text-brand-200">
+            <strong class="font-semibold">Your Cloud Database is Ready!</strong> Add your first 25% oil-based perfume bottle or load 3 starter scents to test live sync with your partner.
+          </p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <button onclick="seedCloudStarterData()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-white dark:bg-stone-800 border border-brand-200 dark:border-stone-700 hover:bg-brand-100 transition">
+            Load 3 Sample Scents
+          </button>
+          <button onclick="openPerfumeModal()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white transition">
+            + Add First Scent
+          </button>
+        </div>
+      </div>
+
+      <!-- Low Stock Alert Banner -->
+      <div id="low-stock-banner" class="no-print hidden mb-5 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+          <div>
+            <p id="low-stock-banner-text" class="text-xs sm:text-sm font-semibold text-amber-900 dark:text-amber-200">Low bottle stock alert</p>
+            <p class="text-[11px] text-amber-700 dark:text-amber-400">Tap to review scents running low on ready-made bottles.</p>
+          </div>
+        </div>
+        <button onclick="switchTab('inventory')" class="text-xs font-bold px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white shrink-0 transition">
+          Restock
+        </button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: DASHBOARD & PROFIT CALCULATOR                                -->
+      <!-- =================================================================== -->
+      <section id="tab-dashboard" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight">Profit & Cash Flow</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Real-time net earnings after bottle cost & business expenses</p>
+          </div>
+          <div class="inline-flex p-1 rounded-2xl bg-stone-200/70 dark:bg-stone-800/80 self-start">
+            <button onclick="setDashboardPeriod('all')" data-period="all" class="period-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">All Time</button>
+            <button onclick="setDashboardPeriod('today')" data-period="today" class="period-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">Today</button>
+            <button onclick="setDashboardPeriod('week')" data-period="week" class="period-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">This Week</button>
+            <button onclick="setDashboardPeriod('month')" data-period="month" class="period-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">This Month</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="md:col-span-2 rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-stone-900 via-stone-800 to-amber-950 text-white shadow-xl relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-brand-500/20 blur-2xl pointer-events-none"></div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-300/90">True Net Profit (Cash Collected)</span>
+                <div id="kpi-net-profit" class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">₱0.00</div>
+              </div>
+              <span id="kpi-margin-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                0% Margin
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mt-6 pt-4 border-t border-white/10">
+              <div>
+                <span class="text-[11px] text-stone-300 block">Paid Sales</span>
+                <span id="kpi-paid-revenue" class="text-sm sm:text-base font-bold text-white">₱0.00</span>
+              </div>
+              <div>
+                <span class="text-[11px] text-stone-300 block">Bottle COGS</span>
+                <span id="kpi-cogs" class="text-sm sm:text-base font-bold text-amber-200">-₱0.00</span>
+              </div>
+              <div>
+                <span class="text-[11px] text-stone-300 block">Expenses</span>
+                <span id="kpi-expenses" class="text-sm sm:text-base font-bold text-rose-300">-₱0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Pending COD / Unpaid</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+              </div>
+              <div id="kpi-pending-cod" class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">₱0.00</div>
+              <p id="kpi-pending-count" class="text-xs text-stone-500 mt-1">0 unpaid orders awaiting collection</p>
+            </div>
+            <button onclick="switchTab('sales'); setSalesFilter('unpaid');" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <span>Collect Unpaid Orders</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+            <span class="text-xs text-stone-500 block">Bottles Sold</span>
+            <span id="kpi-bottles-sold" class="text-xl font-extrabold mt-0.5 block">0</span>
+          </div>
+          <div class="rounded-2xl p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+            <span class="text-xs text-stone-500 block">Stock On Hand</span>
+            <span id="kpi-stock-count" class="text-xl font-extrabold mt-0.5 block">0 btls</span>
+          </div>
+          <div class="rounded-2xl p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+            <span class="text-xs text-stone-500 block">Stock Capital Value</span>
+            <span id="kpi-stock-capital" class="text-lg sm:text-xl font-extrabold mt-0.5 block">₱0.00</span>
+          </div>
+          <div class="rounded-2xl p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+            <span class="text-xs text-stone-500 block">Est. Retail Value</span>
+            <span id="kpi-stock-retail" class="text-lg sm:text-xl font-extrabold text-brand-600 dark:text-brand-400 mt-0.5 block">₱0.00</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-3xl p-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm">Top Performing Scents (25% Oil)</h3>
+              <span class="text-[11px] text-stone-400">By Net Profit</span>
+            </div>
+            <div id="dashboard-top-scents" class="space-y-3"></div>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm">Recent Orders</h3>
+              <button onclick="switchTab('sales')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">View All</button>
+            </div>
+            <div id="dashboard-recent-sales" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: PERFUME INVENTORY & STOCK MANAGER                            -->
+      <!-- =================================================================== -->
+      <section id="tab-inventory" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight">25% Oil Perfume Stock</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Manage supplier cost, retail & reseller prices, and bottle counts</p>
+          </div>
+          <button onclick="openPerfumeModal()" class="bg-brand-600 hover:bg-brand-700 active:scale-95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Add New Scent</span>
+          </button>
+        </div>
+
+        <div class="relative">
+          <input id="inventory-search" type="text" oninput="renderInventory()" placeholder="Search scent name, notes, or bottle size (e.g., 50ml)..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+
+        <div id="inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: SALES & COD / RESELLER TRACKER                               -->
+      <!-- =================================================================== -->
+      <section id="tab-sales" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight">Sales, COD & Resellers</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Track paid orders, pending COD deliveries, and reseller bulk pickups</p>
+          </div>
+          <button onclick="openSaleModal()" class="bg-brand-600 hover:bg-brand-700 active:scale-95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Record Order</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 justify-between">
+          <div class="flex gap-1.5 overflow-x-auto pb-1">
+            <button onclick="setSalesFilter('all')" data-sfilter="all" class="sfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">All Orders</button>
+            <button onclick="setSalesFilter('unpaid')" data-sfilter="unpaid" class="sfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Unpaid / COD</button>
+            <button onclick="setSalesFilter('paid')" data-sfilter="paid" class="sfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Paid</button>
+            <button onclick="setSalesFilter('reseller')" data-sfilter="reseller" class="sfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Resellers</button>
+          </div>
+          <input id="sales-search" type="text" oninput="renderSales()" placeholder="Search buyer or scent..." class="px-3.5 py-2 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 sm:w-64" />
+        </div>
+
+        <div id="sales-list" class="space-y-3"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: PACKAGING, STICKERS & DELIVERY EXPENSES                      -->
+      <!-- =================================================================== -->
+      <section id="tab-expenses" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight">Business Expenses</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Deduct stickers, pouches, bubble wrap & rider fees from gross profit</p>
+          </div>
+          <button onclick="openExpenseModal()" class="bg-brand-600 hover:bg-brand-700 active:scale-95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Log Expense</span>
+          </button>
+        </div>
+
+        <div id="expense-category-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="expenses-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 5: REPORTS, PRINT SUMMARY & BACKUP EXPORT                       -->
+      <!-- =================================================================== -->
+      <section id="tab-reports" class="hidden space-y-5">
+        <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight">Sales Summary & Backup</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Print reports, export CSV spreadsheets, or download a JSON snapshot</p>
+          </div>
+          <button onclick="window.print()" class="bg-stone-900 dark:bg-white text-white dark:text-stone-900 hover:opacity-90 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Print / Save as PDF</span>
+          </button>
+        </div>
+
+        <div class="no-print grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-3xl p-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">Excel / Google Sheets (CSV)</h3>
+                <p class="text-xs text-stone-500">Download tabular records for external accounting</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button onclick="exportSalesCSV()" class="px-2.5 py-2.5 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-xs font-semibold transition">
+                Sales CSV
+              </button>
+              <button onclick="exportInventoryCSV()" class="px-2.5 py-2.5 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-xs font-semibold transition">
+                Stock CSV
+              </button>
+              <button onclick="exportExpensesCSV()" class="px-2.5 py-2.5 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-xs font-semibold transition">
+                Expenses CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">Cloud Database Snapshot (JSON)</h3>
+                <p class="text-xs text-stone-500">Download a local JSON backup copy anytime</p>
+              </div>
+            </div>
+            <div class="pt-1">
+              <button onclick="exportJSONBackup()" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                Download Full JSON Backup
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="printable-summary" class="print-container rounded-3xl p-5 sm:p-7 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xs space-y-6"></div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="no-print md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-stone-900/95 backdrop-blur-md border-t border-stone-200 dark:border-stone-800">
+      <div class="grid grid-cols-5 h-16">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Profit</span>
+        </button>
+        <button data-tab="inventory" onclick="switchTab('inventory')" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[11px] font-semibold relative transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <span>Stock</span>
+          <span id="badge-low-stock-mobile" class="hidden absolute top-1.5 right-3 w-4 h-4 text-[9px] font-bold rounded-full bg-amber-500 text-white flex items-center justify-center">0</span>
+        </button>
+        <button data-tab="sales" onclick="switchTab('sales')" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[11px] font-semibold relative transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>Sales</span>
+          <span id="badge-unpaid-mobile" class="hidden absolute top-1.5 right-3 w-4 h-4 text-[9px] font-bold rounded-full bg-red-500 text-white flex items-center justify-center">0</span>
+        </button>
+        <button data-tab="expenses" onclick="switchTab('expenses')" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span>Expenses</span>
+        </button>
+        <button data-tab="reports" onclick="switchTab('reports')" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Reports</span>
         </button>
       </div>
     </nav>
-  </header>
-
-  <!-- Main Content Container -->
-  <main class="max-w-5xl mx-auto px-4 pt-5 pb-safe">
-
-    <!-- Empty Database Starter Banner (Shown when cloud DB has 0 perfumes yet) -->
-    <div id="starter-db-banner" class="no-print hidden mb-4 p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-start sm:items-center gap-2.5">
-        <span class="text-brand-600 dark:text-brand-400 mt-0.5 sm:mt-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        </span>
-        <p class="text-xs sm:text-sm text-brand-950 dark:text-brand-200">
-          <strong class="font-semibold">Your Cloud Database is Ready!</strong> Add your first 25% oil-based perfume bottle or load 3 starter scents to test live sync with your partner.
-        </p>
-      </div>
-      <div class="flex gap-2 shrink-0">
-        <button onclick="seedCloudStarterData()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-white dark:bg-stone-800 border border-brand-200 dark:border-stone-700 hover:bg-brand-100 transition">
-          Load 3 Sample Scents
-        </button>
-        <button onclick="openPerfumeModal()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white transition">
-          + Add First Scent
-        </button>
-      </div>
-    </div>
-
-    <!-- Low Stock Alert Banner -->
-<!-- ... existing code ... -->
-        <!-- CSV Spreadsheet Exports -->
-        <div class="rounded-3xl p-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            </div>
-            <div>
-              <h3 class="font-bold text-sm">Excel / Google Sheets (CSV)</h3>
-              <p class="text-xs text-stone-500">Download tabular records for external accounting</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-3 gap-2 pt-1">
-            <button onclick="exportSalesCSV()" class="px-2.5 py-2.5 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-xs font-semibold transition">
-              Sales CSV
-            </button>
-            <button onclick="exportInventoryCSV()" class="px-2.5 py-2.5 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-xs font-semibold transition">
-              Stock CSV
-            </button>
-            <button onclick="exportExpensesCSV()" class="px-2.5 py-2.5 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-xs font-semibold transition">
-              Expenses CSV
-            </button>
-          </div>
-        </div>
-
-        <!-- JSON Cloud Snapshot Backup -->
-        <div class="rounded-3xl p-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-            </div>
-            <div>
-              <h3 class="font-bold text-sm">Cloud Database Snapshot (JSON)</h3>
-              <p class="text-xs text-stone-500">Download a local JSON backup copy anytime</p>
-            </div>
-          </div>
-          <div class="pt-1">
-            <button onclick="exportJSONBackup()" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
-              Download Full JSON Backup
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Printable Business Summary Sheet -->
-      <div id="printable-summary" class="print-container rounded-3xl p-5 sm:p-7 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xs space-y-6">
-        <!-- Rendered dynamically by JS -->
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Mobile Bottom Navigation Bar -->
-<!-- ... existing code ... -->
-      <button data-tab="reports" onclick="switchTab('reports')" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        <span>Reports</span>
-      </button>
-    </div>
-  </nav>
   </div><!-- End #app-shell -->
 
   <script type="module">
@@ -218,7 +528,6 @@
       collection,
       doc,
       addDoc,
-      setDoc,
       updateDoc,
       deleteDoc,
       onSnapshot,
@@ -381,7 +690,6 @@
     function startRealtimeSync() {
       stopRealtimeSync();
 
-      // 1. Live Perfumes Inventory Listener
       const unsubPerfumes = onSnapshot(
         collection(db, 'perfumes'),
         (snapshot) => {
@@ -397,7 +705,6 @@
         }
       );
 
-      // 2. Live Sales & COD Orders Listener
       const unsubSales = onSnapshot(
         collection(db, 'sales'),
         (snapshot) => {
@@ -416,7 +723,6 @@
         }
       );
 
-      // 3. Live Expenses Listener
       const unsubExpenses = onSnapshot(
         collection(db, 'expenses'),
         (snapshot) => {
@@ -489,10 +795,118 @@
     }
 
     // Theme Management
-// ... existing code ...
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    }
+
+    // Toast Notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-600 text-white'
+        : type === 'warning'
+        ? 'bg-amber-600 text-white'
+        : 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900';
+
+      toast.className = `${colors} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold text-center transition-all duration-300 opacity-0 translate-y-2`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Modal Helpers
+    function openModal(htmlContent) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = htmlContent;
+      overlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      currentTab = tabName;
+      ['dashboard', 'inventory', 'sales', 'expenses', 'reports'].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tabName);
+      });
+
+      document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 relative ${
+          active
+            ? 'bg-brand-600 text-white shadow-xs'
+            : 'text-stone-600 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-800'
+        }`;
+      });
+
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[11px] font-semibold relative transition ${
+          active ? 'text-brand-600 dark:text-brand-400' : 'text-stone-500 dark:text-stone-400'
+        }`;
+      });
+
+      refreshAllViews();
+    }
+
+    // Date Period Filter Helper
+    function isDateInPeriod(dateStr, period) {
+      if (period === 'all' || !dateStr) return true;
+      const today = getTodayStr(0);
+      if (period === 'today') return dateStr === today;
+
+      const target = new Date(dateStr + 'T00:00:00');
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+
+      if (period === 'week') {
+        const weekAgo = new Date(now);
+        weekAgo.setDate(now.getDate() - 7);
+        return target >= weekAgo && target <= now;
+      }
+      if (period === 'month') {
+        return target.getFullYear() === now.getFullYear() && target.getMonth() === now.getMonth();
+      }
+      return true;
+    }
+
+    function setDashboardPeriod(period) {
+      dashboardPeriod = period;
+      renderDashboard();
+    }
+
     // Update Global Badges & Alerts
     function updateAlertsAndBadges() {
-      // Show starter banner only when perfumes collection finished loading and is completely empty
       const starterBanner = document.getElementById('starter-db-banner');
       if (initialLoadDone.perfumes && appState.perfumes.length === 0) {
         starterBanner.classList.remove('hidden');
@@ -500,8 +914,312 @@
         starterBanner.classList.add('hidden');
       }
 
-      // Low stock check
-// ... existing code ...
+      const lowStockItems = appState.perfumes.filter(p => Number(p.stock) <= Number(p.lowStockThreshold || 3));
+      const lowCount = lowStockItems.length;
+
+      const banner = document.getElementById('low-stock-banner');
+      if (lowCount > 0) {
+        banner.classList.remove('hidden');
+        const names = lowStockItems.slice(0, 2).map(i => `${i.name} (${i.stock})`).join(', ');
+        const extra = lowCount > 2 ? ` +${lowCount - 2} more` : '';
+        document.getElementById('low-stock-banner-text').textContent = `Low Stock Alert: ${names}${extra}`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      ['badge-low-stock-desktop', 'badge-low-stock-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (lowCount > 0) {
+          el.textContent = lowCount;
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      const unpaidCount = appState.sales.filter(s => s.paymentStatus === 'unpaid').length;
+      ['badge-unpaid-desktop', 'badge-unpaid-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (unpaidCount > 0) {
+          el.textContent = unpaidCount;
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    // =========================================================================
+    // RENDER: DASHBOARD & PROFIT CALCULATOR
+    // =========================================================================
+    function renderDashboard() {
+      document.querySelectorAll('.period-btn').forEach(btn => {
+        const active = btn.dataset.period === dashboardPeriod;
+        btn.className = `period-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+          active
+            ? 'bg-white dark:bg-stone-900 text-stone-900 dark:text-white shadow-xs'
+            : 'text-stone-600 dark:text-stone-400 hover:text-stone-900'
+        }`;
+      });
+
+      const filteredSales = appState.sales.filter(s => isDateInPeriod(s.date, dashboardPeriod));
+      const filteredExpenses = appState.expenses.filter(e => isDateInPeriod(e.date, dashboardPeriod));
+
+      let paidRevenue = 0;
+      let paidCogs = 0;
+      let bottlesSold = 0;
+      let pendingCodAmount = 0;
+      let pendingCodCount = 0;
+
+      const scentStats = {};
+
+      filteredSales.forEach(s => {
+        const qty = Number(s.qty) || 0;
+        const rev = qty * (Number(s.unitPrice) || 0);
+        const cost = qty * (Number(s.unitCost) || 0);
+        bottlesSold += qty;
+
+        if (s.paymentStatus === 'paid') {
+          paidRevenue += rev;
+          paidCogs += cost;
+
+          if (!scentStats[s.perfumeName]) {
+            scentStats[s.perfumeName] = { qty: 0, profit: 0, revenue: 0 };
+          }
+          scentStats[s.perfumeName].qty += qty;
+          scentStats[s.perfumeName].revenue += rev;
+          scentStats[s.perfumeName].profit += (rev - cost);
+        } else {
+          pendingCodAmount += rev;
+          pendingCodCount += 1;
+        }
+      });
+
+      const totalExpenses = filteredExpenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const netProfit = paidRevenue - paidCogs - totalExpenses;
+      const marginPct = paidRevenue > 0 ? ((netProfit / paidRevenue) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('kpi-net-profit').textContent = formatPHP(netProfit);
+      document.getElementById('kpi-margin-badge').textContent = `${marginPct}% Margin`;
+      document.getElementById('kpi-paid-revenue').textContent = formatPHP(paidRevenue);
+      document.getElementById('kpi-cogs').textContent = `-${formatPHP(paidCogs)}`;
+      document.getElementById('kpi-expenses').textContent = `-${formatPHP(totalExpenses)}`;
+
+      document.getElementById('kpi-pending-cod').textContent = formatPHP(pendingCodAmount);
+      document.getElementById('kpi-pending-count').textContent = `${pendingCodCount} unpaid order${pendingCodCount === 1 ? '' : 's'} awaiting collection`;
+
+      let totalStockBottles = 0;
+      let totalStockCapital = 0;
+      let totalStockRetail = 0;
+      appState.perfumes.forEach(p => {
+        const st = Number(p.stock) || 0;
+        totalStockBottles += st;
+        totalStockCapital += st * (Number(p.costPrice) || 0);
+        totalStockRetail += st * (Number(p.retailPrice) || 0);
+      });
+
+      document.getElementById('kpi-bottles-sold').textContent = `${bottlesSold} btls`;
+      document.getElementById('kpi-stock-count').textContent = `${totalStockBottles} btls`;
+      document.getElementById('kpi-stock-capital').textContent = formatPHP(totalStockCapital);
+      document.getElementById('kpi-stock-retail').textContent = formatPHP(totalStockRetail);
+
+      const topEl = document.getElementById('dashboard-top-scents');
+      const sortedScents = Object.entries(scentStats).sort((a, b) => b[1].profit - a[1].profit).slice(0, 4);
+      if (sortedScents.length === 0) {
+        topEl.innerHTML = `<p class="text-xs text-stone-400 py-6 text-center">No paid sales recorded in this period yet.</p>`;
+      } else {
+        const maxProfit = Math.max(...sortedScents.map(([, v]) => v.profit), 1);
+        topEl.innerHTML = sortedScents.map(([name, data]) => {
+          const barPct = Math.max(8, Math.round((data.profit / maxProfit) * 100));
+          return `
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="truncate pr-2">${escapeHTML(name)} <span class="text-stone-400 font-normal">(${data.qty} sold)</span></span>
+                <span class="text-emerald-600 dark:text-emerald-400 shrink-0">+${formatPHP(data.profit)}</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
+                <div class="h-full rounded-full bg-brand-500" style="width: ${barPct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const recentEl = document.getElementById('dashboard-recent-sales');
+      const recentList = filteredSales.slice(0, 4);
+      if (recentList.length === 0) {
+        recentEl.innerHTML = `<p class="text-xs text-stone-400 py-6 text-center">No orders logged yet. Tap "+ Log Sale" to add one.</p>`;
+      } else {
+        recentEl.innerHTML = recentList.map(s => {
+          const total = s.qty * s.unitPrice;
+          const isPaid = s.paymentStatus === 'paid';
+          return `
+            <div class="flex items-center justify-between p-2.5 rounded-2xl bg-stone-50 dark:bg-stone-800/60">
+              <div class="min-w-0 pr-2">
+                <p class="text-xs font-bold truncate">${escapeHTML(s.customerName)} • <span class="font-medium text-stone-500 dark:text-stone-400">${s.qty}x ${escapeHTML(s.perfumeName)}</span></p>
+                <p class="text-[11px] text-stone-400">${escapeHTML(s.date)} • ${escapeHTML(s.paymentMethod)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs font-extrabold block">${formatPHP(total)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isPaid ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'}">
+                  ${isPaid ? 'PAID' : 'COD / UNPAID'}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // RENDER & ACTIONS: PERFUME INVENTORY
+    // =========================================================================
+    function renderInventory() {
+      const q = (document.getElementById('inventory-search')?.value || '').toLowerCase().trim();
+      const grid = document.getElementById('inventory-grid');
+
+      const list = appState.perfumes.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        (p.notes || '').toLowerCase().includes(q) ||
+        (p.size || '').toLowerCase().includes(q)
+      );
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl p-8 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-center space-y-2">
+            <p class="text-sm font-bold">No perfumes found</p>
+            <p class="text-xs text-stone-500">Add your ready-made 25% oil-based perfume bottles to track stock and profit margins.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const retailProfit = p.retailPrice - p.costPrice;
+        const retailMargin = p.retailPrice > 0 ? Math.round((retailProfit / p.retailPrice) * 100) : 0;
+        const resellerProfit = p.resellerPrice - p.costPrice;
+        const isLow = Number(p.stock) <= Number(p.lowStockThreshold || 3);
+        const isOut = Number(p.stock) <= 0;
+
+        return `
+          <div class="rounded-3xl p-5 bg-white dark:bg-stone-900 border ${isLow ? 'border-amber-400 dark:border-amber-700' : 'border-stone-200 dark:border-stone-800'} shadow-xs flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 mb-1">
+                    ${escapeHTML(p.size)} • 25% Oil
+                  </span>
+                  <h3 class="font-bold text-base leading-snug">${escapeHTML(p.name)}</h3>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5 line-clamp-1">${escapeHTML(p.notes || 'Ready-to-sell bottle')}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl ${
+                    isOut ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300' :
+                    isLow ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' :
+                    'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                  }">
+                    ${p.stock} left
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-4 p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 space-y-1.5 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-stone-500">Supplier Cost:</span>
+                  <span class="font-semibold">${formatPHP(p.costPrice)}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-stone-500">Retail Price:</span>
+                  <span class="font-bold">${formatPHP(p.retailPrice)} <span class="text-emerald-600 dark:text-emerald-400">(+${formatPHP(retailProfit)} / ${retailMargin}%)</span></span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-stone-500">Reseller Price:</span>
+                  <span class="font-bold">${formatPHP(p.resellerPrice)} <span class="text-brand-600 dark:text-brand-400">(+${formatPHP(resellerProfit)})</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button onclick="openRestockModal('${p.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-brand-50 dark:bg-brand-950/40 hover:bg-brand-100 dark:hover:bg-brand-900/50 text-brand-700 dark:text-brand-300 text-xs font-bold transition">
+                + Restock
+              </button>
+              <button onclick="openPerfumeModal('${p.id}')" class="py-2.5 px-3 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-xs font-semibold transition">
+                Edit
+              </button>
+              <button onclick="confirmDeletePerfume('${p.id}')" aria-label="Delete scent" class="p-2.5 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-red-100 hover:text-red-600 dark:hover:bg-red-950/60 text-stone-500 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPerfumeModal(perfumeId = null) {
+      const existing = perfumeId ? appState.perfumes.find(p => p.id === perfumeId) : null;
+      const title = existing ? 'Edit Perfume Bottle' : 'Add 25% Oil Perfume';
+
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-extrabold">${title}</h3>
+          <button onclick="closeModal()" class="p-2 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-500">✕</button>
+        </div>
+        <form onsubmit="savePerfumeForm(event, '${existing ? existing.id : ''}')" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Perfume / Inspired Scent Name *</label>
+            <input id="pf-name" type="text" required value="${existing ? escapeHTML(existing.name) : ''}" placeholder="e.g., Baccarat Rouge 540" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Bottle Size *</label>
+              <select id="pf-size" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm">
+                ${['10ml', '30ml', '50ml', '60ml', '85ml', '100ml'].map(sz =>
+                  `<option value="${sz}" ${existing && existing.size === sz ? 'selected' : (!existing && sz === '50ml' ? 'selected' : '')}>${sz}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Scent Notes (Optional)</label>
+              <input id="pf-notes" type="text" value="${existing ? escapeHTML(existing.notes) : ''}" placeholder="e.g., Sweet Floral" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Supplier Cost (₱)*</label>
+              <input id="pf-cost" type="number" step="0.01" min="0" required oninput="updatePerfumeModalPreview()" value="${existing ? existing.costPrice : ''}" placeholder="120" class="w-full px-3 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Retail Price (₱)*</label>
+              <input id="pf-retail" type="number" step="0.01" min="0" required oninput="updatePerfumeModalPreview()" value="${existing ? existing.retailPrice : ''}" placeholder="280" class="w-full px-3 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Reseller Price (₱)*</label>
+              <input id="pf-reseller" type="number" step="0.01" min="0" required oninput="updatePerfumeModalPreview()" value="${existing ? existing.resellerPrice : ''}" placeholder="210" class="w-full px-3 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm" />
+            </div>
+          </div>
+          <div id="pf-profit-preview" class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-xs font-medium text-emerald-800 dark:text-emerald-300 flex justify-between">
+            <span>Retail Profit: <strong id="prev-ret-prof">₱0.00</strong></span>
+            <span>Reseller Profit: <strong id="prev-res-prof">₱0.00</strong></span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Current Bottles in Stock *</label>
+              <input id="pf-stock" type="number" min="0" required value="${existing ? existing.stock : 10}" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Low Stock Alert At</label>
+              <input id="pf-thresh" type="number" min="0" required value="${existing ? existing.lowStockThreshold : 3}" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm" />
+            </div>
+          </div>
+          <div class="flex gap-2.5 pt-2">
+            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-stone-100 dark:bg-stone-800 text-sm font-semibold">Cancel</button>
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm">Save Perfume</button>
+          </div>
+        </form>
+      `);
+      updatePerfumeModalPreview();
+    }
+
     function updatePerfumeModalPreview() {
       const cost = parseFloat(document.getElementById('pf-cost')?.value) || 0;
       const retail = parseFloat(document.getElementById('pf-retail')?.value) || 0;
@@ -544,8 +1262,24 @@
       }
     }
 
-    // Quick "+ Restock" Modal
-// ... existing code ...
+    function openRestockModal(perfumeId) {
+      const p = appState.perfumes.find(item => item.id === perfumeId);
+      if (!p) return;
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-extrabold">Restock Bottles</h3>
+          <button onclick="closeModal()" class="p-2 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-500">✕</button>
+        </div>
+        <p class="text-xs text-stone-500 mb-4">Adding new ready-made bottles for <strong class="text-stone-900 dark:text-white">${escapeHTML(p.name)} (${p.size})</strong>. Current stock: <strong>${p.stock}</strong>.</p>
+        <form onsubmit="submitRestock(event, '${p.id}')" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Bottles Added *</label>
+            <input id="rs-qty" type="number" min="1" required value="10" class="w-full px-3.5 py-3 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-base font-bold" />
+          </div>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-stone-100 dark:bg-stone-800 text-sm font-semibold">Cancel</button>
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold">Add to Stock</button>
+          </div>
         </form>
       `);
     }
@@ -605,7 +1339,63 @@
     // =========================================================================
     // RENDER & ACTIONS: SALES & ORDER LOGGER (COD / UNPAID / RESELLERS)
     // =========================================================================
-// ... existing code ...
+    function setSalesFilter(filter) {
+      salesFilter = filter;
+      renderSales();
+    }
+
+    function renderSales() {
+      document.querySelectorAll('.sfilter-btn').forEach(btn => {
+        const active = btn.dataset.sfilter === salesFilter;
+        btn.className = `sfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+          active
+            ? 'bg-stone-900 dark:bg-white text-white dark:text-stone-900 shadow-xs'
+            : 'bg-white dark:bg-stone-900 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-800'
+        }`;
+      });
+
+      const q = (document.getElementById('sales-search')?.value || '').toLowerCase().trim();
+      const listEl = document.getElementById('sales-list');
+
+      const filtered = appState.sales.filter(s => {
+        if (salesFilter === 'unpaid' && s.paymentStatus !== 'unpaid') return false;
+        if (salesFilter === 'paid' && s.paymentStatus !== 'paid') return false;
+        if (salesFilter === 'reseller' && s.orderType !== 'reseller') return false;
+        if (q) {
+          return (s.customerName || '').toLowerCase().includes(q) ||
+                 (s.perfumeName || '').toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-3xl p-8 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-center space-y-2">
+            <p class="text-sm font-bold">No matching orders found</p>
+            <p class="text-xs text-stone-500">Tap "+ Log Sale" to record retail customers, COD deliveries, or reseller pickups.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(s => {
+        const total = s.qty * s.unitPrice;
+        const profit = s.qty * (s.unitPrice - s.unitCost);
+        const isPaid = s.paymentStatus === 'paid';
+        const isReseller = s.orderType === 'reseller';
+
+        return `
+          <div class="rounded-2xl p-4 bg-white dark:bg-stone-900 border ${!isPaid ? 'border-amber-300 dark:border-amber-800' : 'border-stone-200 dark:border-stone-800'} shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-sm">${escapeHTML(s.customerName)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isReseller ? 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300' : 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300'}">
+                  ${isReseller ? 'RESELLER' : 'RETAIL'}
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isPaid ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'}">
+                  ${isPaid ? `PAID (${escapeHTML(s.paymentMethod)})` : `UNPAID / ${escapeHTML(s.paymentMethod)}`}
+                </span>
+              </div>
               <div class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 font-medium">
                 ${s.qty}x ${escapeHTML(s.perfumeName)} <span class="text-stone-400">@ ${formatPHP(s.unitPrice)}/btl</span>
               </div>
@@ -615,7 +1405,141 @@
             </div>
 
             <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-100 dark:border-stone-800">
-<!-- ... existing code ... -->
+              <div class="text-left sm:text-right">
+                <span class="text-base font-extrabold block">${formatPHP(total)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                ${!isPaid ? `
+                  <button onclick="markOrderPaid('${s.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold shadow-xs transition">
+                    ✓ Mark Paid
+                  </button>
+                ` : ''}
+                <button onclick="confirmDeleteSale('${s.id}')" aria-label="Delete order" class="p-2 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-red-100 hover:text-red-600 text-stone-500 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSaleModal() {
+      if (appState.perfumes.length === 0) {
+        openModal(`
+          <div class="space-y-4 text-center py-2">
+            <h3 class="text-lg font-bold">Add a Perfume First</h3>
+            <p class="text-xs text-stone-500">You need at least one perfume bottle in your stock list before logging a sale.</p>
+            <button onclick="closeModal(); openPerfumeModal();" class="w-full py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold">+ Add Perfume Stock</button>
+          </div>
+        `);
+        return;
+      }
+
+      const defaultPerfume = appState.perfumes[0];
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-extrabold">Log Perfume Sale</h3>
+          <button onclick="closeModal()" class="p-2 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-500">✕</button>
+        </div>
+        <form onsubmit="submitSaleForm(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Select 25% Oil Perfume *</label>
+            <select id="sl-perfume" onchange="onSalePerfumeOrTypeChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm">
+              ${appState.perfumes.map(p =>
+                `<option value="${p.id}">${escapeHTML(p.name)} (${p.size}) — ${p.stock} in stock</option>`
+              ).join('')}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Buyer Type *</label>
+              <select id="sl-type" onchange="onSalePerfumeOrTypeChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm">
+                <option value="retail">Retail Buyer</option>
+                <option value="reseller">Reseller / Bulk</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Customer / Reseller Name</label>
+              <input id="sl-customer" type="text" placeholder="e.g., Walk-in / Ana M." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Quantity (Bottles) *</label>
+              <input id="sl-qty" type="number" min="1" required value="1" oninput="updateSaleTotalPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Price Per Bottle (₱) *</label>
+              <input id="sl-price" type="number" step="0.01" min="0" required value="${defaultPerfume.retailPrice}" oninput="updateSaleTotalPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm font-bold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Status *</label>
+              <select id="sl-status" class="w-full px-2.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs sm:text-sm font-semibold">
+                <option value="paid">Paid</option>
+                <option value="unpaid">Unpaid / COD</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Method</label>
+              <select id="sl-method" class="w-full px-2.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs sm:text-sm">
+                <option value="GCash">GCash</option>
+                <option value="Cash">Cash</option>
+                <option value="COD">COD</option>
+                <option value="Bank / Maya">Bank / Maya</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Date</label>
+              <input id="sl-date" type="date" value="${getTodayStr(0)}" class="w-full px-2.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs sm:text-sm" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-stone-500 block">Order Total</span>
+              <span id="sl-preview-total" class="text-lg font-extrabold text-stone-900 dark:text-white">₱0.00</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] text-stone-500 block">Estimated Profit</span>
+              <span id="sl-preview-profit" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400">+₱0.00</span>
+            </div>
+          </div>
+
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-stone-100 dark:bg-stone-800 text-sm font-semibold">Cancel</button>
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm">Save Order</button>
+          </div>
+        </form>
+      `);
+      updateSaleTotalPreview();
+    }
+
+    function onSalePerfumeOrTypeChange() {
+      const perfId = document.getElementById('sl-perfume')?.value;
+      const type = document.getElementById('sl-type')?.value;
+      const p = appState.perfumes.find(item => item.id === perfId);
+      if (p) {
+        document.getElementById('sl-price').value = type === 'reseller' ? p.resellerPrice : p.retailPrice;
+      }
+      updateSaleTotalPreview();
+    }
+
+    function updateSaleTotalPreview() {
+      const perfId = document.getElementById('sl-perfume')?.value;
+      const p = appState.perfumes.find(item => item.id === perfId);
+      const qty = parseInt(document.getElementById('sl-qty')?.value, 10) || 0;
+      const price = parseFloat(document.getElementById('sl-price')?.value) || 0;
+      const cost = p ? Number(p.costPrice) : 0;
+
+      const total = qty * price;
+      const profit = qty * (price - cost);
+
       const totEl = document.getElementById('sl-preview-total');
       const profEl = document.getElementById('sl-preview-profit');
       if (totEl) totEl.textContent = formatPHP(total);
@@ -644,7 +1568,6 @@
         const perfRef = doc(db, 'perfumes', perfId);
         const newSaleRef = doc(collection(db, 'sales'));
 
-        // Atomic Firestore transaction: creates sale & decrements stock safely
         await runTransaction(db, async (transaction) => {
           const perfSnap = await transaction.get(perfRef);
           const currentStock = perfSnap.exists() ? (Number(perfSnap.data().stock) || 0) : 0;
@@ -676,7 +1599,6 @@
       }
     }
 
-    // One-tap Mark as Paid
     async function markOrderPaid(saleId) {
       if (!currentUser) return;
       const sale = appState.sales.find(s => s.id === saleId);
@@ -738,7 +1660,37 @@
     // =========================================================================
     // RENDER & ACTIONS: EXPENSES TRACKER
     // =========================================================================
-// ... existing code ...
+    function renderExpenses() {
+      const catTotals = {
+        'Packaging & Stickers': 0,
+        'Delivery / Rider': 0,
+        'Ads / Marketing': 0,
+        'Other': 0
+      };
+
+      appState.expenses.forEach(e => {
+        const cat = catTotals[e.category] !== undefined ? e.category : 'Other';
+        catTotals[cat] += Number(e.amount) || 0;
+      });
+
+      document.getElementById('expense-category-summary').innerHTML = Object.entries(catTotals).map(([cat, amt]) => `
+        <div class="rounded-2xl p-3.5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+          <span class="text-[11px] text-stone-500 block truncate">${escapeHTML(cat)}</span>
+          <span class="text-base sm:text-lg font-extrabold text-rose-600 dark:text-rose-400 mt-0.5 block">${formatPHP(amt)}</span>
+        </div>
+      `).join('');
+
+      const listEl = document.getElementById('expenses-list');
+      if (appState.expenses.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-3xl p-8 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-center space-y-2">
+            <p class="text-sm font-bold">No business expenses logged</p>
+            <p class="text-xs text-stone-500">Log stickers, pouches, bubble wrap, or rider fees so your Net Profit stays accurate.</p>
+          </div>
+        `;
+        return;
+      }
+
       listEl.innerHTML = appState.expenses.map(e => `
         <div class="rounded-2xl p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 flex items-center justify-between gap-3">
           <div class="min-w-0">
@@ -759,7 +1711,39 @@
     }
 
     function openExpenseModal() {
-// ... existing code ...
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-extrabold">Log Business Expense</h3>
+          <button onclick="closeModal()" class="p-2 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-500">✕</button>
+        </div>
+        <form onsubmit="submitExpenseForm(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Category *</label>
+            <select id="ex-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm">
+              <option value="Packaging & Stickers">Packaging & Stickers</option>
+              <option value="Delivery / Rider">Delivery / Rider</option>
+              <option value="Ads / Marketing">Ads / Marketing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Description *</label>
+            <input id="ex-desc" type="text" required placeholder="e.g., Waterproof vinyl labels & velvet pouches" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Amount (₱) *</label>
+              <input id="ex-amount" type="number" step="0.01" min="0.01" required placeholder="150" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Date</label>
+              <input id="ex-date" type="date" value="${getTodayStr(0)}" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm" />
+            </div>
+          </div>
+          <div class="flex gap-2.5 pt-2">
+            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-stone-100 dark:bg-stone-800 text-sm font-semibold">Cancel</button>
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold">Save Expense</button>
+          </div>
         </form>
       `);
     }
@@ -800,7 +1784,131 @@
     // =========================================================================
     // RENDER & ACTIONS: REPORTS, PRINT SUMMARY, CSV & JSON BACKUP
     // =========================================================================
-// ... existing code ...
+    function renderPrintableSummary() {
+      const el = document.getElementById('printable-summary');
+
+      let paidRev = 0, paidCogs = 0, unpaidRev = 0, totalBottlesSold = 0;
+      appState.sales.forEach(s => {
+        const rev = s.qty * s.unitPrice;
+        const cost = s.qty * s.unitCost;
+        totalBottlesSold += Number(s.qty) || 0;
+        if (s.paymentStatus === 'paid') {
+          paidRev += rev;
+          paidCogs += cost;
+        } else {
+          unpaidRev += rev;
+        }
+      });
+
+      const totalExp = appState.expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const netProfit = paidRev - paidCogs - totalExp;
+      const totalStock = appState.perfumes.reduce((sum, p) => sum + (Number(p.stock) || 0), 0);
+
+      el.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-stone-200 dark:border-stone-800">
+          <div>
+            <h3 class="text-lg font-extrabold">ScentFlow 25% — Business Profit Statement</h3>
+            <p class="text-xs text-stone-500">Generated on ${new Date().toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300 self-start">
+            25% Oil-Based Reseller
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/60">
+            <span class="text-[11px] text-stone-500 block">Paid Revenue</span>
+            <span class="text-base font-extrabold">${formatPHP(paidRev)}</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/60">
+            <span class="text-[11px] text-stone-500 block">Bottle COGS + Expenses</span>
+            <span class="text-base font-extrabold text-rose-600 dark:text-rose-400">-${formatPHP(paidCogs + totalExp)}</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40">
+            <span class="text-[11px] text-emerald-700 dark:text-emerald-300 block">Net Cash Profit</span>
+            <span class="text-base font-extrabold text-emerald-700 dark:text-emerald-300">${formatPHP(netProfit)}</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40">
+            <span class="text-[11px] text-amber-700 dark:text-amber-300 block">Pending COD / Unpaid</span>
+            <span class="text-base font-extrabold text-amber-700 dark:text-amber-300">${formatPHP(unpaidRev)}</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Current Inventory Snapshot (${totalStock} bottles total)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-stone-200 dark:border-stone-800 text-stone-500">
+                  <th class="py-2 pr-3">Scent</th>
+                  <th class="py-2 px-2">Size</th>
+                  <th class="py-2 px-2 text-right">Cost</th>
+                  <th class="py-2 px-2 text-right">Retail</th>
+                  <th class="py-2 pl-2 text-right">Stock</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100 dark:divide-stone-800/70">
+                ${appState.perfumes.map(p => `
+                  <tr>
+                    <td class="py-2 pr-3 font-semibold">${escapeHTML(p.name)}</td>
+                    <td class="py-2 px-2">${escapeHTML(p.size)}</td>
+                    <td class="py-2 px-2 text-right">${formatPHP(p.costPrice)}</td>
+                    <td class="py-2 px-2 text-right">${formatPHP(p.retailPrice)}</td>
+                    <td class="py-2 pl-2 text-right font-bold">${p.stock} btls</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-stone-400 pt-2 border-t border-stone-100 dark:border-stone-800 flex justify-between">
+          <span>Total Orders Logged: ${appState.sales.length} (${totalBottlesSold} bottles)</span>
+          <span>ScentFlow 25% Cloud Tracker</span>
+        </div>
+      `;
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function csvEscape(val) {
+      const str = String(val ?? '');
+      if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function exportSalesCSV() {
+      const headers = ['Date', 'Customer/Reseller', 'Type', 'Perfume', 'Qty', 'Unit Price (PHP)', 'Unit Cost (PHP)', 'Total (PHP)', 'Profit (PHP)', 'Status', 'Method', 'Logged By'];
+      const rows = appState.sales.map(s => [
+        s.date,
+        s.customerName,
+        s.orderType,
+        s.perfumeName,
+        s.qty,
+        s.unitPrice,
+        s.unitCost,
+        (s.qty * s.unitPrice),
+        (s.qty * (s.unitPrice - s.unitCost)),
+        s.paymentStatus,
+        s.paymentMethod,
+        s.loggedBy || ''
+      ].map(csvEscape).join(','));
+      downloadFile(`scentflow-sales-${getTodayStr(0)}.csv`, [headers.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+      showToast('Sales CSV downloaded!', 'success');
+    }
+
     function exportInventoryCSV() {
       const headers = ['Scent Name', 'Notes', 'Size', 'Supplier Cost (PHP)', 'Retail Price (PHP)', 'Reseller Price (PHP)', 'Retail Profit (PHP)', 'Current Stock', 'Low Stock Alert'];
       const rows = appState.perfumes.map(p => [
@@ -887,11 +1995,17 @@
       exportJSONBackup
     });
 
-    // Boot Application
-    window.addEventListener('DOMContentLoaded', () => {
+    // Boot Application safely whether DOMContentLoaded has already fired or not
+    function bootApp() {
       initTheme();
       switchTab('dashboard');
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
   </script>
 </body>
 </html>
